@@ -29,6 +29,9 @@ Nasce come strumento gestionale per le società organizzatrici — è in uso per
 ## Struttura del progetto
 
 ```
+build.xml                      # build Ant (importa nbproject/build-impl.xml)
+lib/                           # dipendenze incluse nel repository
+nbproject/                     # configurazione del progetto NetBeans
 src/progettociclismo/
 ├── ProgettoCiclismo.java      # main
 ├── AtletaInGara.java          # iscrizione: atleta + gara + pettorale, batteria, posizione
@@ -57,16 +60,22 @@ Il database `ciclisti.db` viene creato nella cartella di lavoro dell'applicazion
 
 ## Compilazione ed esecuzione
 
-Il progetto è un `Java Application` NetBeans con build Ant. Le librerie di terze parti sono in `lib/`.
+Il progetto è un `Java Application` NetBeans con build Ant. Tutte le librerie di terze parti sono incluse in `lib/` e vengono risolte con percorsi relativi (`lib/nblibraries.properties`): non serve installare o configurare nulla, il progetto compila appena clonato.
 
 ```bash
-# da NetBeans: Open Project → Run
+git clone https://github.com/Matteogrf/coppetta-d-oro.git
+cd coppetta-d-oro
+
 # da riga di comando:
 ant clean jar
 java -jar dist/ProgettoCiclismo.jar
+
+# da NetBeans: Open Project → Run
 ```
 
-Requisiti: JDK 8 o superiore, Ant per la build da terminale.
+Requisiti: JDK 8 o superiore e Ant per la build da terminale. Build verificata con OpenJDK 21 e Ant 1.10.
+
+Il jar prodotto in `dist/` è autonomo: `copylibs` vi affianca la cartella `dist/lib` con le dipendenze, quindi per distribuirlo va copiata l'intera cartella `dist`.
 
 ## Formato del file Excel degli iscritti
 
