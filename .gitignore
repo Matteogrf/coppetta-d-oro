@@ -1,0 +1,30 @@
+# --- Dati personali: MAI pubblicare -------------------------------------
+# Database con le anagrafiche degli atleti (nome, data di nascita, codice fiscale)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# File Excel di iscrizione e stampe generate
+*.xls
+*.xlsx
+*.pdf
+!doc/**/*.pdf
+
+# --- Build NetBeans / Ant ----------------------------------------------
+build/
+dist/
+nbproject/private/
+
+# --- Java --------------------------------------------------------------
+*.class
+*.log
+
+# --- Sistema operativo / editor ----------------------------------------
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+.idea/
+*.iml
+.vscode/
